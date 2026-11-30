@@ -1,7 +1,6 @@
-package com.contactmaximux.myday
+package com.notepad.myday
 
 import android.accounts.Account
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
@@ -26,7 +25,6 @@ class WidgetConfigurationActivity : ComponentActivity() {
             status.text = "Google sign-in cancelled or did not return an account (result ${result.resultCode})"
             return@registerForActivityResult
         }
-
         val signInTask = GoogleSignIn.getSignedInAccountFromIntent(result.data)
         try {
             val account = signInTask.getResult(ApiException::class.java)
@@ -46,7 +44,6 @@ class WidgetConfigurationActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 48, 48, 48)
@@ -60,26 +57,21 @@ class WidgetConfigurationActivity : ComponentActivity() {
         }
         val signIn = Button(this).apply { text = "Connect Google Tasks" }
         val save = Button(this).apply { text = "Save" }
-
         signIn.setOnClickListener {
             status.text = "Opening Google sign-in…"
             val options = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestEmail()
                 .requestScopes(Scope("https://www.googleapis.com/auth/tasks.readonly"))
                 .build()
-            val client = GoogleSignIn.getClient(this, options)
-            signInLauncher.launch(client.signInIntent)
+            signInLauncher.launch(GoogleSignIn.getClient(this, options).signInIntent)
         }
-
         save.setOnClickListener {
-            val prefs = getSharedPreferences("myday_widget", MODE_PRIVATE)
-            prefs.edit()
+            getSharedPreferences("myday_widget", MODE_PRIVATE).edit()
                 .putBoolean("show_tasks", showTasks.isChecked)
                 .putBoolean("show_calendar", showCalendar.isChecked)
                 .apply()
             finish()
         }
-
         layout.addView(title)
         layout.addView(showTasks)
         layout.addView(showCalendar)
