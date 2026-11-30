@@ -1,4 +1,4 @@
-package com.contactmaximux.myday
+package com.notepad.myday
 
 import android.accounts.Account
 import android.content.Context
@@ -23,15 +23,13 @@ class GoogleTasksRepository(private val context: Context) {
             .build()
 
         val taskLists = service.tasklists().list().setMaxResults(100).execute().items ?: emptyList()
-
         taskLists.flatMap { taskList ->
             service.tasks().list(taskList.id)
                 .setShowCompleted(false)
                 .setShowHidden(false)
                 .setMaxResults(50)
                 .execute()
-                .items
-                ?: emptyList()
+                .items ?: emptyList()
         }.filter { it.status != "completed" }
     }
 }

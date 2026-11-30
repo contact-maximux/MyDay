@@ -1,4 +1,4 @@
-package com.contactmaximux.myday
+package com.notepad.myday
 
 import android.content.Context
 
