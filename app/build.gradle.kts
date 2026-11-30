@@ -33,7 +33,7 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.google.api-client:google-api-client-android:2.7.0")
-    implementation("com.google.apis:google-api-services-tasks:v1-rev20241010-2.0.0")
+    implementation("com.google.apis:google-api-services-tasks:v1-rev20240630-2.0.0")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
