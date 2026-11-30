@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.contactmaximux.myday"
+    namespace = "com.notepad.myday"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.contactmaximux.myday"
+        applicationId = "com.notepad.myday"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
