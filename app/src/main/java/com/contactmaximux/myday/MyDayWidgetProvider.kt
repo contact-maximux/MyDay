@@ -1,8 +1,8 @@
-package com.contactmaximux.myday
+package com.notepad.myday
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
@@ -26,8 +26,12 @@ class MyDayWidgetProvider : AppWidgetProvider() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+            val tasks = TaskCache.load(context)
             views.setTextViewText(R.id.widget_title, "MyDay")
-            views.setTextViewText(R.id.widget_events, "Calendar events and tasks")
+            views.setTextViewText(
+                R.id.widget_events,
+                if (tasks.isEmpty()) "No Google Tasks" else tasks.take(5).joinToString("\n") { "• $it" }
+            )
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
     }

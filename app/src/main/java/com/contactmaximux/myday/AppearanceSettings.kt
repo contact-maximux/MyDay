@@ -1,4 +1,4 @@
-package com.contactmaximux.myday
+package com.notepad.myday
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize

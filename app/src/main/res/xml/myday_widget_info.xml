@@ -8,5 +8,5 @@
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:initialLayout="@layout/widget_my_day"
-    android:configure="com.contactmaximux.myday.WidgetConfigurationActivity"
+    android:configure="com.notepad.myday.WidgetConfigurationActivity"
     android:previewLayout="@layout/widget_my_day" />

@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.contactmaximux.myday"
+    namespace = "com.notepad.myday"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.contactmaximux.myday"
+        applicationId = "com.notepad.myday"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -22,6 +22,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/INDEX.LIST"
+            excludes += "/META-INF/DEPENDENCIES"
+        }
+    }
 }
 
 dependencies {
@@ -30,5 +37,13 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
+
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
+    implementation("com.google.api-client:google-api-client-android:2.7.0")
+    implementation("com.google.apis:google-api-services-tasks:v1-rev20240630-2.0.0")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

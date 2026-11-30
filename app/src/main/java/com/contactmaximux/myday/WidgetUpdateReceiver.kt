@@ -1,4 +1,4 @@
-package com.contactmaximux.myday
+package com.notepad.myday
 
 import android.appwidget.AppWidgetManager
 import android.content.BroadcastReceiver
